@@ -1,7 +1,16 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+
+// The theme lives on <html data-theme>, where index.html puts the saved one before the first paint.
+const themeListeners = new Set()
+const subscribeToTheme = (listener) => {
+  themeListeners.add(listener)
+  return () => themeListeners.delete(listener)
+}
+const readTheme = () => document.documentElement.dataset.theme || 'dark'
+const prerenderedTheme = () => 'dark'
 
 export function usePortfolioUI() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, prerenderedTheme)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useLayoutEffect(() => {
@@ -15,10 +24,12 @@ export function usePortfolioUI() {
     }
   }, [])
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-  }, [theme])
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    localStorage.setItem('theme', next)
+    themeListeners.forEach((listener) => listener())
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -32,7 +43,7 @@ export function usePortfolioUI() {
   return {
     theme,
     menuOpen,
-    toggleTheme: () => setTheme((value) => value === 'dark' ? 'light' : 'dark'),
+    toggleTheme,
     toggleMenu: () => setMenuOpen((value) => !value),
     closeMenu: () => setMenuOpen(false),
   }

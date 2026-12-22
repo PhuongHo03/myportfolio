@@ -14,7 +14,7 @@ export function PortfolioScreen() {
 
   return <>
     <Header theme={ui.theme} menuOpen={ui.menuOpen} onTheme={ui.toggleTheme} onMenu={ui.toggleMenu} onNavigate={ui.closeMenu} />
-    <main>
+    <main id="main" tabIndex={-1}>
       <Hero profile={profile} metrics={metrics} />
       <About focus={focus} skills={skills} />
       <Projects projects={projects} experiments={experiments} />

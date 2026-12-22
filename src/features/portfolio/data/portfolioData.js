@@ -1,3 +1,12 @@
+// Each screenshot is stored as WebP in two widths; the browser picks the one that fits.
+const screenshot = (path, height, width) => ({
+  src: `${path}-960.webp`,
+  srcSet: `${path}-960.webp 960w, ${path}-1920.webp 1920w`,
+  full: `${path}-1920.webp`,
+  width,
+  height,
+})
+
 export const portfolioData = {
   profile: {
     name: 'Phineas Ho',
@@ -31,18 +40,18 @@ export const portfolioData = {
       stack: ['LangGraph', 'vLLM', 'Qdrant', 'FastAPI', 'Next.js'],
       images: [
         {
-          src: './images/projects/multiagent/login.png',
+          ...screenshot('./images/projects/multiagent/login', 1188, 2092),
           alt: 'NTC AI secure sign-in interface for the Multi-agent Chatbot platform',
           caption: 'Secure gateway to the RAG and contract workspace',
         },
         {
-          src: './images/projects/multiagent/page1.png',
+          ...screenshot('./images/projects/multiagent/page1', 1197, 2392),
           alt: 'NTC AI Assistant workspace with chat history, file management, web sources, and model selection',
           caption: 'Main AI assistant workspace for RAG conversations',
           position: 'left center',
         },
         {
-          src: './images/projects/multiagent/page2.png',
+          ...screenshot('./images/projects/multiagent/page2', 1197, 2392),
           alt: 'NTC AI Assistant summarizing key information retrieved from an uploaded PDF document',
           caption: 'Document-grounded RAG response with the selected source file',
           position: 'left center',
@@ -57,18 +66,18 @@ export const portfolioData = {
       stack: ['Python', 'Milvus', 'Ollama', 'RAG'],
       images: [
         {
-          src: './images/projects/omnicall/login.png',
+          ...screenshot('./images/projects/omnicall/login', 1197, 2392),
           alt: 'OmniCall login and registration interface for the meeting intelligence platform',
           caption: 'Secure access to the meeting intelligence workspace',
         },
         {
-          src: './images/projects/omnicall/page1.png',
+          ...screenshot('./images/projects/omnicall/page1', 1197, 2392),
           alt: 'OmniCall workspace with meeting list and new meeting action',
           caption: 'Meeting workspace with processing status and meeting selection',
           position: 'left center',
         },
         {
-          src: './images/projects/omnicall/page2.png',
+          ...screenshot('./images/projects/omnicall/page2', 1197, 2392),
           alt: 'OmniCall grounded meeting chat with semantic search results and citations',
           caption: 'Grounded meeting Q&A with semantic retrieval and citations',
           position: 'left center',
