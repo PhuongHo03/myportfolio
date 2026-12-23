@@ -9,9 +9,9 @@ const screenshot = (path, height, width) => ({
 
 export const portfolioData = {
   profile: {
-    name: 'Phineas Ho',
-    fullName: 'Phineas (Phuong) Ho',
-    role: 'AI Developer',
+    name: 'Phuong Ho',
+    fullName: 'Phuong (Phineas) Ho',
+    role: 'AI Engineer',
     location: 'Ho Chi Minh City, Vietnam',
     email: 'hovphuong1403@gmail.com',
     summary: 'I design and deliver end-to-end AI systems across RAG, LLM agents, speech processing, and computer vision — from model runtime to production infrastructure.',
@@ -20,7 +20,7 @@ export const portfolioData = {
       { label: 'PhuongHo03', url: 'https://github.com/PhuongHo03' },
       { label: 'pMplayerI', url: 'https://github.com/pMplayerI' },
     ],
-    resume: './documents/Phineas-Ho-Resume.pdf',
+    resume: './documents/Phuong-Ho-Resume.pdf',
   },
   metrics: [
     { value: '3+', label: 'AI domains' },

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Phineas Ho — AI Developer Portfolio
+# Phuong Ho — AI Engineer Portfolio
 
 **A responsive portfolio focused on production-oriented RAG, Speech AI, and Computer Vision projects.**
 
@@ -14,7 +14,7 @@
 
 ## Overview
 
-The site presents Phineas Ho's experience, selected AI/ML systems, technical toolkit, university experiments, certificates, resume, and contact links. Content is based on the supplied resume and the referenced project sources.
+The site presents Phuong Ho's experience, selected AI/ML systems, technical toolkit, university experiments, certificates, resume, and contact links. Content is based on the supplied resume and the referenced project sources.
 
 | Area | Implementation |
 |---|---|
@@ -73,7 +73,7 @@ Update that file to change the profile, metrics, focus areas, projects, skills, 
 Replace the current PDF while preserving its path:
 
 ```text
-public/documents/Phineas-Ho-Resume.pdf
+public/documents/Phuong-Ho-Resume.pdf
 ```
 
 ### Project images
@@ -151,7 +151,7 @@ Monitor deployment runs at [GitHub Actions](https://github.com/PhuongHo03/myport
 │   └── deploy.yml                       GitHub Pages build and deployment
 ├── public/
 │   ├── documents/
-│   │   └── Phineas-Ho-Resume.pdf        Downloadable resume
+│   │   └── Phuong-Ho-Resume.pdf        Downloadable resume
 │   └── images/projects/
 │       ├── multiagent/                  Multi-agent Chatbot screenshots
 │       └── omnicall/                    OmniCall screenshots
