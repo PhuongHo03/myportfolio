@@ -15,14 +15,22 @@ export function ProjectVisual({ images = [], projectTitle, projectColor }) {
   const [failedSources, setFailedSources] = useState(() => new Set())
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const pointerStart = useRef(null)
+  const openButton = useRef(null)
   const availableImages = images.filter((image) => image?.src && !failedSources.has(image.src))
   const imageCount = availableImages.length
 
   useEffect(() => {
     if (!lightboxOpen) return undefined
     const previousOverflow = document.body.style.overflow
+    const page = document.getElementById('root')
+    const opener = openButton.current
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previousOverflow }
+    page.inert = true
+    return () => {
+      document.body.style.overflow = previousOverflow
+      page.inert = false
+      opener?.focus()
+    }
   }, [lightboxOpen])
 
   if (imageCount === 0) return <ProjectPlaceholder />
@@ -67,12 +75,17 @@ export function ProjectVisual({ images = [], projectTitle, projectColor }) {
       onPointerUp={handlePointerUp}
       onPointerCancel={() => { pointerStart.current = null }}
     >
-      <button className="gallery-open" type="button" onClick={() => setLightboxOpen(true)} aria-label={`View ${projectTitle} image full size`}>
+      <button ref={openButton} className="gallery-open" type="button" onClick={() => setLightboxOpen(true)} aria-label={`View ${projectTitle} image full size`}>
         <img
           key={currentImage.src}
           src={currentImage.src}
+          srcSet={currentImage.srcSet}
+          sizes="(max-width: 900px) 100vw, 45vw"
+          width={currentImage.width}
+          height={currentImage.height}
           alt={currentImage.alt || `${projectTitle} project screenshot`}
           loading="lazy"
+          decoding="async"
           style={{ objectPosition: currentImage.position || 'center' }}
           onError={handleImageError}
         />
@@ -82,7 +95,7 @@ export function ProjectVisual({ images = [], projectTitle, projectColor }) {
       {imageCount > 1 && <>
         <button className="gallery-button previous" type="button" onClick={showPrevious} aria-label="Previous image"><Icon name="arrow" /></button>
         <button className="gallery-button next" type="button" onClick={showNext} aria-label="Next image"><Icon name="arrow" /></button>
-        <div className="gallery-dots" aria-label={`Image ${currentIndex + 1} of ${imageCount}`}>
+        <div className="gallery-dots" role="group" aria-label={`Image ${currentIndex + 1} of ${imageCount}`}>
           {availableImages.map((image, index) => <button
             type="button"
             key={image.src}
@@ -110,7 +123,7 @@ export function ProjectVisual({ images = [], projectTitle, projectColor }) {
           <button type="button" onClick={() => setLightboxOpen(false)} aria-label="Close full-size gallery" autoFocus><Icon name="close" /></button>
         </div>
         <div className="lightbox-stage">
-          <img src={currentImage.src} alt={currentImage.alt || `${projectTitle} project screenshot`} />
+          <img src={currentImage.full} alt={currentImage.alt || `${projectTitle} project screenshot`} />
           {imageCount > 1 && <>
             <button className="lightbox-button previous" type="button" onClick={showPrevious} aria-label="Previous image"><Icon name="arrow" /></button>
             <button className="lightbox-button next" type="button" onClick={showNext} aria-label="Next image"><Icon name="arrow" /></button>
